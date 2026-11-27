@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>2048 Pro - Modern Edition</title>
+    <title>2048 Pro - Jungle Edition</title>
     <style>
         :root {
-            --bg-color: #faf8ef;
-            --text-dark: #776e65;
-            --text-light: #f9f6f2;
-            --board-bg: #bbada0;
-            --cell-bg: rgba(238, 228, 218, 0.35);
-            --btn-bg: #8f7a66;
-            --btn-hover: #9f8b77;
-            --accent: #edc22e;
+            --text-dark: #2d4222;
+            --text-light: #fdfcf5;
+            --board-bg: rgba(62, 43, 27, 0.92);
+            --board-border: #8c5828;
+            --cell-bg: rgba(245, 232, 200, 0.22);
+            --btn-bg: #3b7a2a;
+            --btn-hover: #4a9636;
+            --accent: #f5b82e;
         }
 
         * {
@@ -26,15 +26,107 @@
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-dark);
+            /* Cartoon Jungle Illustrated SVG Background */
+            background-color: #1b4d24;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2374d680'/%3E%3Cstop offset='55%25' stop-color='%23378b29'/%3E%3Cstop offset='100%25' stop-color='%23133b18'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='50%25' cy='25%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23fff6a9' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23fff6a9' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='720' cy='220' r='520' fill='url(%23sun)'/%3E%3C!-- Distant Hills --%3E%3Cpath d='M0 640 Q 260 510 540 630 T 1120 600 T 1440 640 L 1440 900 L 0 900 Z' fill='%23236322'/%3E%3Cpath d='M0 710 Q 380 590 760 700 T 1440 670 L 1440 900 L 0 900 Z' fill='%23174717'/%3E%3C!-- Left Jungle Tree Trunk & Foliage --%3E%3Cpath d='M0 0 L130 0 Q105 420 155 900 L0 900 Z' fill='%234e2e16'/%3E%3Cpath d='M1380 0 L1440 0 L1440 900 L1310 900 Q1350 450 1380 0 Z' fill='%234e2e16'/%3E%3C!-- Top Canopy Leaves --%3E%3Cg fill='%231b5e20'%3E%3Ccircle cx='80' cy='40' r='150'/%3E%3Ccircle cx='260' cy='10' r='130'/%3E%3Ccircle cx='440' cy='-20' r='120'/%3E%3Ccircle cx='1020' cy='-20' r='125'/%3E%3Ccircle cx='1200' cy='15' r='140'/%3E%3Ccircle cx='1380' cy='45' r='155'/%3E%3C/g%3E%3Cg fill='%232e7d32'%3E%3Ccircle cx='150' cy='90' r='110'/%3E%3Ccircle cx='340' cy='40' r='95'/%3E%3Ccircle cx='1120' cy='45' r='100'/%3E%3Ccircle cx='1310' cy='85' r='115'/%3E%3C/g%3E%3C!-- Hanging Vines --%3E%3Cpath d='M220 0 Q200 130 230 250' stroke='%232e7d32' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='215' cy='110' rx='16' ry='8' transform='rotate(-25 215 110)' fill='%2366bb6a'/%3E%3Cellipse cx='226' cy='185' rx='16' ry='8' transform='rotate(25 226 185)' fill='%2366bb6a'/%3E%3Cpath d='M1230 0 Q1250 140 1215 270' stroke='%232e7d32' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='1238' cy='120' rx='16' ry='8' transform='rotate(25 1238 120)' fill='%2366bb6a'/%3E%3Cellipse cx='1222' cy='200' rx='16' ry='8' transform='rotate(-25 1222 200)' fill='%2366bb6a'/%3E%3C!-- Bottom Cartoon Ferns & Bushes --%3E%3Cg fill='%232e7d32'%3E%3Ccircle cx='90' cy='870' r='120'/%3E%3Ccircle cx='250' cy='895' r='105'/%3E%3Ccircle cx='1190' cy='895' r='110'/%3E%3Ccircle cx='1360' cy='865' r='125'/%3E%3C/g%3E%3Cg fill='%234caf50'%3E%3Cpath d='M40 900 Q110 730 210 850 Q120 830 40 900 Z'/%3E%3Cpath d='M1400 900 Q1330 730 1230 850 Q1320 830 1400 900 Z'/%3E%3Ccircle cx='170' cy='900' r='75'/%3E%3Ccircle cx='1270' cy='900' r='75'/%3E%3C/g%3E%3C!-- Tropical Flowers --%3E%3Ccircle cx='145' cy='825' r='12' fill='%23ff5252'/%3E%3Ccircle cx='145' cy='825' r='5' fill='%23ffeb3b'/%3E%3Ccircle cx='1295' cy='820' r='12' fill='%23ff9800'/%3E%3Ccircle cx='1295' cy='820' r='5' fill='%23fff59d'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             padding: 15px;
-            overflow: hidden; /* Prevents pull-to-refresh on mobile */
+            overflow: hidden;
+        }
+
+        /* Full-Screen Jungle Loading Screen */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(35, 99, 34, 0.94) 0%, rgba(14, 46, 17, 0.98) 100%);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            z-index: 100;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-badge {
+            background: linear-gradient(135deg, #ffd54f, #f59e0b);
+            color: #3e2723;
+            font-size: 2.7rem;
+            font-weight: 900;
+            padding: 16px 28px;
+            border-radius: 18px;
+            border: 4px solid #fff8e1;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Progress Bar for Loading Delay */
+        .progress-wrapper {
+            width: 240px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #8bc34a, #ffeb3b);
+            border-radius: 999px;
+            transition: width 0.1s linear;
+        }
+
+        .loading-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fffde7;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .loading-text {
+            font-size: 0.98rem;
+            color: #dcedc8;
+            max-width: 330px;
+            line-height: 1.45;
+        }
+
+        .primary-btn {
+            background: linear-gradient(180deg, #ff7043, #e64a19);
+            color: #ffffff;
+            font-size: 1.15rem;
+            padding: 13px 34px;
+            border-radius: 10px;
+            border: 2px solid #ffccbc;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s, opacity 0.3s;
+        }
+
+        .primary-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ff8a65, #f4511e);
+            transform: translateY(-2px);
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .container {
@@ -42,7 +134,8 @@
             max-width: 460px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
+            z-index: 2;
         }
 
         /* Header & Scores */
@@ -53,9 +146,10 @@
         }
 
         .title {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-size: 3.4rem;
+            font-weight: 900;
+            color: #fffde7;
+            text-shadow: 0 4px 0 #2e4a1c, 0 6px 14px rgba(0,0,0,0.45);
             line-height: 1;
         }
 
@@ -66,15 +160,16 @@
 
         .score-box {
             background-color: var(--board-bg);
+            border: 2px solid var(--board-border);
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: 10px;
             text-align: center;
             min-width: 85px;
-            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
         }
 
         .score-label {
-            color: #eee4da;
+            color: #d7ccc8;
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -82,7 +177,7 @@
         }
 
         .score-value {
-            color: white;
+            color: #ffeb3b;
             font-size: 1.4rem;
             font-weight: 800;
         }
@@ -93,11 +188,16 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
+            background: rgba(20, 54, 22, 0.65);
+            padding: 8px 12px;
+            border-radius: 10px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.15);
         }
 
         .subtitle {
             font-size: 0.95rem;
-            color: var(--text-dark);
+            color: #f1f8e9;
         }
 
         .btn-group {
@@ -108,20 +208,20 @@
         button {
             background-color: var(--btn-bg);
             color: var(--text-light);
-            border: none;
-            border-radius: 6px;
-            padding: 10px 16px;
-            font-size: 0.95rem;
+            border: 2px solid #8bc34a;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.92rem;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s, transform 0.1s;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background-color: var(--btn-hover);
         }
 
-        button:active {
+        button:active:not(:disabled) {
             transform: scale(0.96);
         }
 
@@ -130,16 +230,17 @@
             cursor: not-allowed;
         }
 
-        /* Game Board */
+        /* Wooden Jungle Game Board */
         .board-wrapper {
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
             background-color: var(--board-bg);
-            border-radius: 10px;
+            border: 5px solid var(--board-border);
+            border-radius: 14px;
             padding: 12px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-            touch-action: none; /* Crucial for custom swipe handling */
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+            touch-action: none;
         }
 
         .grid-container {
@@ -153,7 +254,7 @@
 
         .grid-cell {
             background-color: var(--cell-bg);
-            border-radius: 6px;
+            border-radius: 8px;
             width: 100%;
             height: 100%;
         }
@@ -175,12 +276,13 @@
         .tile {
             width: 100%;
             height: 100%;
-            border-radius: 6px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            font-weight: 900;
             font-size: 2rem;
+            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18), 0 3px 6px rgba(0,0,0,0.2);
             transition: transform 0.15s ease-in-out, background-color 0.15s;
         }
 
@@ -189,7 +291,7 @@
         }
 
         .tile-merged {
-            animation: pulse 0.2s ease-in-out;
+            animation: pulse 0.22s ease-in-out;
         }
 
         @keyframes popIn {
@@ -199,34 +301,31 @@
 
         @keyframes pulse {
             0% { transform: scale(1); }
-            50% { transform: scale(1.15); }
+            50% { transform: scale(1.16); }
             100% { transform: scale(1); }
         }
 
-        /* Tile Colors */
-        .tile-2 { background: #eee4da; color: #776e65; }
-        .tile-4 { background: #ede0c8; color: #776e65; }
-        .tile-8 { background: #f2b179; color: #f9f6f2; }
-        .tile-16 { background: #f59563; color: #f9f6f2; }
-        .tile-32 { background: #f67c5f; color: #f9f6f2; }
-        .tile-64 { background: #f65e3b; color: #f9f6f2; }
-        .tile-128 { background: #edcf72; color: #f9f6f2; font-size: 1.75rem; box-shadow: 0 0 10px rgba(237, 207, 114, 0.4); }
-        .tile-256 { background: #edcc61; color: #f9f6f2; font-size: 1.75rem; box-shadow: 0 0 12px rgba(237, 204, 97, 0.5); }
-        .tile-512 { background: #edc850; color: #f9f6f2; font-size: 1.75rem; box-shadow: 0 0 15px rgba(237, 200, 80, 0.6); }
-        .tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 1.4rem; box-shadow: 0 0 18px rgba(237, 197, 63, 0.7); }
-        .tile-2048 { background: #edc22e; color: #f9f6f2; font-size: 1.4rem; box-shadow: 0 0 25px rgba(237, 194, 46, 0.9); }
-        .tile-super { background: #3c3a32; color: #f9f6f2; font-size: 1.2rem; }
+        /* Strict Same-Number = Same-Color Mapping (Vibrant Jungle Palette) */
+        .tile-2    { background-color: #f1f8e9; color: #33691e; }
+        .tile-4    { background-color: #dcedc8; color: #33691e; }
+        .tile-8    { background-color: #8bc34a; color: #ffffff; }
+        .tile-16   { background-color: #43a047; color: #ffffff; }
+        .tile-32   { background-color: #00897b; color: #ffffff; }
+        .tile-64   { background-color: #0288d1; color: #ffffff; }
+        .tile-128  { background-color: #ffb300; color: #ffffff; font-size: 1.75rem; }
+        .tile-256  { background-color: #fb8c00; color: #ffffff; font-size: 1.75rem; }
+        .tile-512  { background-color: #f4511e; color: #ffffff; font-size: 1.75rem; }
+        .tile-1024 { background-color: #e53935; color: #ffffff; font-size: 1.4rem; }
+        .tile-2048 { background-color: #8e24aa; color: #ffffff; font-size: 1.4rem; box-shadow: 0 0 20px rgba(171, 71, 188, 0.85); }
+        .tile-super { background-color: #212121; color: #ffd54f; font-size: 1.2rem; }
 
-        /* Overlays (Start, Pause, Game Over, Win) */
+        /* Overlays (Pause, Game Over, Win) */
         .overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(238, 228, 218, 0.88);
-            backdrop-filter: blur(4px);
-            border-radius: 10px;
+            inset: 0;
+            background: rgba(34, 58, 24, 0.9);
+            backdrop-filter: blur(5px);
+            border-radius: 9px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -245,30 +344,23 @@
 
         .overlay h2 {
             font-size: 2.2rem;
-            color: var(--text-dark);
+            color: #ffeb3b;
         }
 
         .overlay p {
             font-size: 1rem;
-            color: var(--text-dark);
-            max-width: 80%;
-        }
-
-        .overlay .primary-btn {
-            background-color: #f65e3b;
-            font-size: 1.1rem;
-            padding: 12px 28px;
-        }
-
-        .overlay .primary-btn:hover {
-            background-color: #e04e2c;
+            color: #f1f8e9;
+            max-width: 85%;
         }
 
         .instructions {
             text-align: center;
-            font-size: 0.85rem;
-            color: #8f7a66;
-            margin-top: 5px;
+            font-size: 0.88rem;
+            color: #fffde7;
+            background: rgba(20, 54, 22, 0.65);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.15);
         }
 
         /* Responsive Tweaks */
@@ -283,10 +375,22 @@
             .tile-128, .tile-256, .tile-512 { font-size: 1.4rem; }
             .tile-1024, .tile-2048 { font-size: 1.1rem; }
             button { padding: 8px 12px; font-size: 0.85rem; }
+            .primary-btn { padding: 11px 26px; font-size: 1rem; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Loading Screen with Timed Progress & Play Button -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loader-badge">2048</div>
+        <div class="loading-title" id="loading-title">Entering the Jungle...</div>
+        <div class="progress-wrapper" id="progress-wrapper">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="loading-text" id="loading-text">Preparing jungle tiles and setting up the board...</p>
+        <button class="primary-btn" id="loading-play-btn" disabled>Loading...</button>
+    </div>
 
     <div class="container">
         <!-- Header -->
@@ -326,13 +430,6 @@
             <!-- Dynamic Tiles -->
             <div class="tile-container" id="tile-container"></div>
 
-            <!-- Start Screen Overlay -->
-            <div class="overlay" id="start-overlay">
-                <h2>Ready to Play?</h2>
-                <p>Combine matching numbers to create the 2048 tile.</p>
-                <button class="primary-btn" id="start-btn">Play Game</button>
-            </div>
-
             <!-- Pause Screen Overlay -->
             <div class="overlay hidden" id="pause-overlay">
                 <h2>Game Paused</h2>
@@ -363,25 +460,28 @@
                 this.board = [];
                 this.score = 0;
                 this.bestScore = parseInt(localStorage.getItem('2048_best_score')) || 0;
-                
-                // Game States: 'START', 'PLAYING', 'PAUSED', 'OVER', 'WON'
-                this.state = 'START';
+
+                // Game States: 'LOADING', 'PLAYING', 'PAUSED', 'OVER', 'WON'
+                this.state = 'LOADING';
                 this.hasWon = false;
 
                 // DOM Elements
+                this.loadingScreen = document.getElementById('loading-screen');
+                this.loadingTitle = document.getElementById('loading-title');
+                this.loadingText = document.getElementById('loading-text');
+                this.progressFill = document.getElementById('progress-fill');
                 this.tileContainer = document.getElementById('tile-container');
                 this.scoreEl = document.getElementById('score');
                 this.bestScoreEl = document.getElementById('best-score');
-                
+
                 // Overlays
-                this.startOverlay = document.getElementById('start-overlay');
                 this.pauseOverlay = document.getElementById('pause-overlay');
                 this.endOverlay = document.getElementById('end-overlay');
                 this.endTitle = document.getElementById('end-title');
                 this.endMessage = document.getElementById('end-message');
 
                 // Buttons
-                this.startBtn = document.getElementById('start-btn');
+                this.loadingPlayBtn = document.getElementById('loading-play-btn');
                 this.pauseBtn = document.getElementById('pause-btn');
                 this.resumeBtn = document.getElementById('resume-btn');
                 this.restartBtn = document.getElementById('restart-btn');
@@ -390,17 +490,44 @@
 
                 this.initEvents();
                 this.updateScoreUI();
+                this.finishLoading();
+            }
+
+            finishLoading() {
+                // Smooth 2.5-second loading sequence
+                const duration = 2500;
+                const intervalTime = 50;
+                let elapsed = 0;
+
+                const timer = setInterval(() => {
+                    elapsed += intervalTime;
+                    const percent = Math.min((elapsed / duration) * 100, 100);
+                    this.progressFill.style.width = `${percent}%`;
+
+                    if (elapsed >= duration) {
+                        clearInterval(timer);
+                        this.loadingTitle.textContent = '2048 Jungle Ready!';
+                        this.loadingText.innerHTML = 'Match identical tiles to climb up to <strong>2048</strong>. Click below to start!';
+                        this.loadingPlayBtn.textContent = 'Play Game';
+                        this.loadingPlayBtn.disabled = false;
+                    }
+                }, intervalTime);
+            }
+
+            enterGameFromLoading() {
+                if (this.loadingPlayBtn.disabled) return;
+                this.loadingScreen.classList.add('hidden');
+                this.startNewGame();
             }
 
             initEvents() {
-                // Button Listeners
-                this.startBtn.addEventListener('click', () => this.startNewGame());
+                this.loadingPlayBtn.addEventListener('click', () => this.enterGameFromLoading());
                 this.restartBtn.addEventListener('click', () => this.startNewGame());
                 this.tryAgainBtn.addEventListener('click', () => this.startNewGame());
-                
+
                 this.pauseBtn.addEventListener('click', () => this.togglePause());
                 this.resumeBtn.addEventListener('click', () => this.togglePause());
-                
+
                 this.keepPlayingBtn.addEventListener('click', () => {
                     this.endOverlay.classList.add('hidden');
                     this.state = 'PLAYING';
@@ -409,6 +536,8 @@
 
                 // Keyboard Controls
                 document.addEventListener('keydown', (e) => {
+                    if (this.state === 'LOADING') return;
+
                     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
                         if (this.state === 'PLAYING' || this.state === 'PAUSED') {
                             this.togglePause();
@@ -469,19 +598,16 @@
                 this.hasWon = false;
                 this.state = 'PLAYING';
 
-                // Reset UI
-                this.startOverlay.classList.add('hidden');
                 this.pauseOverlay.classList.add('hidden');
                 this.endOverlay.classList.add('hidden');
                 this.keepPlayingBtn.style.display = 'none';
-                
+
                 this.pauseBtn.disabled = false;
                 this.pauseBtn.textContent = 'Pause';
 
-                // Spawn 2 initial tiles
                 const t1 = this.addRandomTile();
                 const t2 = this.addRandomTile();
-                
+
                 this.updateScoreUI();
                 this.renderBoard([t1, t2], []);
             }
@@ -511,33 +637,28 @@
                 if (emptyCells.length === 0) return null;
 
                 const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-                // 90% chance for 2, 10% chance for 4 (Authentic 2048 rule)
                 this.board[randomCell.r][randomCell.c] = Math.random() < 0.9 ? 2 : 4;
                 return randomCell;
             }
 
-            // Core Sliding & Merging Logic for a single row/column
             slideAndMergeLine(line) {
-                // 1. Remove zeros
                 let filtered = line.filter(val => val !== 0);
                 let mergedIndices = [];
                 let scoreGained = 0;
 
-                // 2. Merge adjacent equal numbers
                 for (let i = 0; i < filtered.length - 1; i++) {
                     if (filtered[i] === filtered[i + 1]) {
                         filtered[i] *= 2;
                         scoreGained += filtered[i];
                         filtered[i + 1] = 0;
                         mergedIndices.push(i);
-                        
+
                         if (filtered[i] === 2048 && !this.hasWon) {
                             this.triggerWin();
                         }
                     }
                 }
 
-                // 3. Remove newly created zeros and pad with zeros at the end
                 filtered = filtered.filter(val => val !== 0);
                 while (filtered.length < this.size) {
                     filtered.push(0);
@@ -553,8 +674,7 @@
 
                 for (let i = 0; i < this.size; i++) {
                     let line = [];
-                    
-                    // Extract row or column based on direction
+
                     for (let j = 0; j < this.size; j++) {
                         if (direction === 'LEFT') line.push(this.board[i][j]);
                         if (direction === 'RIGHT') line.push(this.board[i][this.size - 1 - j]);
@@ -565,7 +685,6 @@
                     const { newLine, scoreGained, mergedIndices } = this.slideAndMergeLine(line);
                     totalScoreGained += scoreGained;
 
-                    // Put processed line back into board
                     for (let j = 0; j < this.size; j++) {
                         let r, c;
                         if (direction === 'LEFT') { r = i; c = j; }
@@ -602,14 +721,12 @@
             }
 
             isGameOver() {
-                // Check for any empty cell
                 for (let r = 0; r < this.size; r++) {
                     for (let c = 0; c < this.size; c++) {
                         if (this.board[r][c] === 0) return false;
                     }
                 }
 
-                // Check for possible horizontal or vertical merges
                 for (let r = 0; r < this.size; r++) {
                     for (let c = 0; c < this.size; c++) {
                         const current = this.board[r][c];
@@ -652,13 +769,13 @@
                     for (let c = 0; c < this.size; c++) {
                         const val = this.board[r][c];
                         const cellDiv = document.createElement('div');
-                        
+
                         if (val > 0) {
+                            // Every identical number strictly gets the exact same tile-X color class
                             const tileClass = val <= 2048 ? `tile-${val}` : 'tile-super';
                             cellDiv.className = `tile ${tileClass}`;
                             cellDiv.textContent = val;
 
-                            // Apply animations
                             if (newTiles.some(t => t && t.r === r && t.c === c)) {
                                 cellDiv.classList.add('tile-new');
                             }
@@ -666,14 +783,13 @@
                                 cellDiv.classList.add('tile-merged');
                             }
                         }
-                        
+
                         this.tileContainer.appendChild(cellDiv);
                     }
                 }
             }
         }
 
-        // Initialize Game on Load
         window.addEventListener('DOMContentLoaded', () => {
             new Game2048();
         });
